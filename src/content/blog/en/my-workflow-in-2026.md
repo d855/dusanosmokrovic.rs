@@ -9,7 +9,7 @@ Three years ago my workflow was PHPStorm, a terminal, Stack Overflow, and the do
 
 That bottleneck is gone. Here's what replaced it.
 
-**The editor isn't the editor anymore.** PHPStorm is still home, but most of the heavy lifting happens in Claude Code in the terminal next to it. I barely write code top-to-bottom anymore. I describe what I want, watch a draft appear, then I edit. I'm a code reviewer with a very fast assistant who never sleeps and occasionally lies.
+**The editor isn't the editor anymore.** I swapped PHPStorm for Zed, and even that matters less than it used to. Most of the heavy lifting happens in Claude Code in the terminal next to it. I barely write code top-to-bottom anymore. I describe what I want, watch a draft appear, then I edit. I'm a code reviewer with a very fast assistant who never sleeps and occasionally lies.
 
 **Reading replaced typing.** My day is 70% reading now — reading diffs, reading generated code, reading model output, deciding what's wrong with it. Typing is the easy part. Knowing what should be there is the job.
 

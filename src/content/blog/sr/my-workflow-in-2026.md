@@ -9,7 +9,7 @@ Pre tri godine moj dan je izgledao ovako: PHPStorm, terminal, Stack Overflow i d
 
 Toga više nema. Evo šta je došlo umesto toga.
 
-**Editor više nije glavni.** PHPStorm je i dalje tu, ali najteži deo posla radi Claude Code u terminalu pored. Retko kad pišem kod od prve do poslednje linije. Kažem šta mi treba, sačekam nacrt i onda ga sređujem. Praktično sam code reviewer sa asistentom koji je brz, nikad ne spava i s vremena na vreme slaže.
+**Editor više nije glavni.** PHPStorm sam zamenio Zedom, a ni to više nije toliko bitno. Najteži deo posla radi Claude Code u terminalu pored. Retko kad pišem kod od prve do poslednje linije. Kažem šta mi treba, sačekam nacrt i onda ga sređujem. Praktično sam code reviewer sa asistentom koji je brz, nikad ne spava i s vremena na vreme slaže.
 
 **Više čitam nego što kucam.** Oko 70% dana mi ode na čitanje: diffovi, generisani kod, odgovori modela, i stalno pitanje šta tu ne valja. Kucanje je lakši deo. Pravi posao je znati šta tu treba da piše.
 
