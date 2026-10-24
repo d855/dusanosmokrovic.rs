@@ -1,20 +1,24 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import { languages, localizePath, stripLang, useTranslations, type Lang } from '../i18n';
 
 interface Props {
+	lang: Lang;
 	title?: string;
 	description?: string;
 }
 
-const {
-	title = 'Dušan Osmokrović — Software Engineer',
-	description = 'Software engineer building thoughtful, useful products for the web.',
-} = Astro.props;
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { title = t('meta.title'), description = t('meta.description') } = Astro.props;
+const path = stripLang(Astro.url.pathname);
+
+const commit = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? 'local';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,81 +31,38 @@ const {
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		<meta property="og:locale" content={lang === 'sr' ? 'sr_RS' : 'en_US'} />
 		<title>{title}</title>
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" />
+		<link rel="alternate" type="application/rss+xml" title="Dušan Osmokrović" href={localizePath('/rss.xml', lang)} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		{Astro.site && (Object.keys(languages) as Lang[]).map(l => (
+			<link rel="alternate" hreflang={l} href={new URL(localizePath(path, l), Astro.site)} />
+		))}
+		<script is:inline>
+			(function() {
+				const theme = localStorage.getItem('theme') ||
+					(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+				if (theme === 'dark') document.documentElement.classList.add('dark');
+			})();
+		</script>
 	</head>
-	<body class="relative">
-		<div class="pointer-events-none fixed inset-0 -z-10 bg-atmosphere"></div>
-		<div class="pointer-events-none fixed inset-0 -z-10 bg-grain mix-blend-multiply dark:mix-blend-screen"></div>
-		<div id="cursor-ring" class="cursor-ring hidden"></div>
-		<div id="cursor-dot" class="cursor-dot hidden"></div>
-		<Header />
-		<main>
+	<body class="relative min-h-screen flex flex-col">
+		<div class="pointer-events-none absolute inset-x-0 top-0 h-[640px] -z-10 bg-grid" aria-hidden="true"></div>
+		<Header lang={lang} path={path} />
+		<main class="flex-1">
 			<slot />
 		</main>
+		<footer class="max-w-3xl w-full mx-auto px-5 sm:px-8 py-10 flex flex-wrap justify-between gap-x-6 gap-y-2 label">
+			<span>© {new Date().getFullYear()} dušan osmokrović</span>
+			<span>{t('footer.builtWith')} · rev <span class="text-foreground/80">{commit}</span></span>
+		</footer>
 	</body>
 </html>
-
-<script is:inline>
-	(function() {
-		const theme = localStorage.getItem('theme') ||
-			(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-		if (theme === 'dark') document.documentElement.classList.add('dark');
-	})();
-
-	(function customCursor() {
-		if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-		var dot = document.getElementById('cursor-dot');
-		var ring = document.getElementById('cursor-ring');
-		if (!dot || !ring) return;
-		document.body.classList.add('has-cursor');
-		dot.classList.remove('hidden');
-		ring.classList.remove('hidden');
-
-		var mx = window.innerWidth / 2, my = window.innerHeight / 2;
-		var rx = mx, ry = my;
-		var dx = mx, dy = my;
-
-		document.addEventListener('mousemove', function(e) {
-			mx = e.clientX; my = e.clientY;
-		});
-		document.addEventListener('mouseleave', function() {
-			dot.style.opacity = '0'; ring.style.opacity = '0';
-		});
-		document.addEventListener('mouseenter', function() {
-			dot.style.opacity = '1'; ring.style.opacity = '1';
-		});
-		document.addEventListener('mousedown', function() { document.body.classList.add('cursor-down'); });
-		document.addEventListener('mouseup', function() { document.body.classList.remove('cursor-down'); });
-
-		var hoverSel = 'a, button, [role="button"], input, textarea, select, label, [data-cursor-hover]';
-		document.addEventListener('mouseover', function(e) {
-			if (e.target.closest && e.target.closest(hoverSel)) document.body.classList.add('cursor-hover');
-		});
-		document.addEventListener('mouseout', function(e) {
-			if (e.target.closest && e.target.closest(hoverSel)) document.body.classList.remove('cursor-hover');
-		});
-
-		function tick() {
-			dx += (mx - dx) * 0.6;
-			dy += (my - dy) * 0.6;
-			rx += (mx - rx) * 0.18;
-			ry += (my - ry) * 0.18;
-			dot.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) translate(-50%,-50%)';
-			ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0) translate(-50%,-50%)';
-			requestAnimationFrame(tick);
-		}
-		tick();
-	})();
-</script>
 
 <style>
 	html, body {
 		margin: 0;
 		width: 100%;
-		min-height: 100%;
 		overflow-x: hidden;
 	}
 </style>

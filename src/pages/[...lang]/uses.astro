@@ -1,0 +1,212 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+import { langPaths, useTranslations, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+	return langPaths();
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+
+type Item = { name: string; href: string; note: Record<Lang, string> };
+type Section = { title: Record<Lang, string>; items: Item[] };
+
+const sections: Section[] = [
+	{
+		title: { en: 'editor & terminal', sr: 'editor i terminal' },
+		items: [
+			{
+				name: 'Zed',
+				href: 'https://zed.dev',
+				note: {
+					en: 'Fast, quiet, and out of the way. Opens before I finish thinking about opening it.',
+					sr: 'Brz, tih i ne smeta. Otvori se pre nego što stignem da pomislim da ga otvorim.',
+				},
+			},
+			{
+				name: 'Ghostty',
+				href: 'https://ghostty.org',
+				note: {
+					en: 'The terminal. Native, fast, and where most of my day actually happens.',
+					sr: 'Terminal. Nativan, brz i mesto gde se većina mog dana zapravo dešava.',
+				},
+			},
+		],
+	},
+	{
+		title: { en: 'ai', sr: 'ai' },
+		items: [
+			{
+				name: 'Claude Code',
+				href: 'https://claude.com/claude-code',
+				note: {
+					en: 'Writes the first draft, I write the second. Lives in the terminal next to everything else.',
+					sr: 'On napiše prvu verziju, ja drugu. Živi u terminalu pored svega ostalog.',
+				},
+			},
+			{
+				name: 'Amp',
+				href: 'https://ampcode.com',
+				note: {
+					en: 'A second agent with a different opinion. Useful when the first one gets stuck.',
+					sr: 'Drugi agent sa drugačijim mišljenjem. Dobro dođe kad se prvi zaglavi.',
+				},
+			},
+			{
+				name: 'Conductor',
+				href: 'https://conductor.build',
+				note: {
+					en: 'Runs a bunch of agents in parallel, each on its own branch. Like a small team that never sleeps.',
+					sr: 'Pokreće više agenata paralelno, svakog na svojoj grani. Kao mali tim koji nikad ne spava.',
+				},
+			},
+		],
+	},
+	{
+		title: { en: 'local dev', sr: 'lokalni razvoj' },
+		items: [
+			{
+				name: 'Laravel Herd',
+				href: 'https://herd.laravel.com',
+				note: {
+					en: "PHP, Nginx and .test domains with zero setup. I haven't touched a Homebrew PHP install since.",
+					sr: 'PHP, Nginx i .test domeni bez ikakvog podešavanja. Od tad nisam dirao PHP iz Homebrewa.',
+				},
+			},
+			{
+				name: 'DBngin',
+				href: 'https://dbngin.com',
+				note: {
+					en: 'Spins up any Postgres or MySQL version in one click.',
+					sr: 'Podigne bilo koju verziju Postgresa ili MySQL-a jednim klikom.',
+				},
+			},
+			{
+				name: 'TablePlus',
+				href: 'https://tableplus.com',
+				note: {
+					en: 'For when I want to look at the data instead of writing a query for it.',
+					sr: 'Za kad hoću da pogledam podatke, a ne da pišem upit.',
+				},
+			},
+			{
+				name: 'HTTPie',
+				href: 'https://httpie.io',
+				note: {
+					en: "Poking APIs, mine and everyone else's.",
+					sr: 'Za čačkanje API-ja, mojih i tuđih.',
+				},
+			},
+			{
+				name: 'Solo',
+				href: 'https://soloterm.com',
+				note: {
+					en: 'Starts every process a project needs, server, queue, Vite, in one window.',
+					sr: 'Pokrene sve procese koje projekat traži, server, queue, Vite, u jednom prozoru.',
+				},
+			},
+		],
+	},
+	{
+		title: { en: 'everyday', sr: 'svaki dan' },
+		items: [
+			{
+				name: 'Raycast',
+				href: 'https://raycast.com',
+				note: {
+					en: "Launcher, clipboard history, window management, snippets. I'd be lost without it.",
+					sr: 'Launcher, istorija clipboarda, raspoređivanje prozora, snippeti. Bez njega bih bio izgubljen.',
+				},
+			},
+			{
+				name: '1Password',
+				href: 'https://1password.com',
+				note: {
+					en: 'Passwords, SSH keys and secrets. Nothing sensitive lives in a .txt file.',
+					sr: 'Lozinke, SSH ključevi i tajne. Ništa osetljivo ne živi u .txt fajlu.',
+				},
+			},
+			{
+				name: 'Linear',
+				href: 'https://linear.app',
+				note: {
+					en: "Issue tracking that's fast enough that I actually keep it up to date.",
+					sr: 'Praćenje taskova dovoljno brzo da ga stvarno držim ažurnim.',
+				},
+			},
+			{
+				name: 'Cogito',
+				href: 'https://cogito.md',
+				note: {
+					en: 'Where my markdown notes and post drafts live.',
+					sr: 'Tu žive moje markdown beleške i nacrti tekstova.',
+				},
+			},
+		],
+	},
+	{
+		title: { en: 'databases', sr: 'baze' },
+		items: [
+			{
+				name: 'PostgreSQL',
+				href: 'https://www.postgresql.org',
+				note: {
+					en: 'Database, search, queue and vector store. Usually all at once.',
+					sr: 'Baza, pretraga, red za poslove i vektorska baza. Često sve odjednom.',
+				},
+			},
+			{
+				name: 'pgvector',
+				href: 'https://github.com/pgvector/pgvector',
+				note: {
+					en: 'Embeddings next to the rest of the data, where they belong.',
+					sr: 'Embeddinzi pored ostalih podataka, tamo gde im je i mesto.',
+				},
+			},
+			{
+				name: 'MySQL',
+				href: 'https://www.mysql.com',
+				note: {
+					en: 'Still runs half the projects I inherit. Perfectly fine, and I know where its sharp edges are.',
+					sr: 'I dalje pokreće pola projekata koje nasledim. Sasvim okej, i znam gde su mu oštre ivice.',
+				},
+			},
+			{
+				name: 'Redis',
+				href: 'https://redis.io',
+				note: {
+					en: 'Cache, sessions and queues once Postgres actually starts to sweat.',
+					sr: 'Keš, sesije i redovi za poslove kad Postgres stvarno počne da se znoji.',
+				},
+			},
+		],
+	},
+];
+---
+
+<Layout lang={lang} title={t('uses.title')} description={t('uses.description')}>
+	<div class="max-w-3xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-16">
+		<p class="prompt label">cat ./uses</p>
+		<h1 class="mt-5 text-3xl sm:text-4xl font-medium tracking-tight">{t('nav.uses')}<span class="caret" aria-hidden="true"></span></h1>
+		<p class="mt-4 font-sans text-lg text-muted-foreground leading-relaxed max-w-xl">{t('uses.lead')}</p>
+
+		{sections.map(section => (
+			<section class="mt-14">
+				<h2 class="label text-signal border-b border-border pb-3"># {section.title[lang]}</h2>
+				<dl>
+					{section.items.map(item => (
+						<div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-x-6 gap-y-1 py-4 border-b border-border last:border-b-0">
+							<dt>
+								<a href={item.href} target="_blank" rel="noopener" class="text-[15px] font-medium hover:text-signal transition-colors">{item.name}</a>
+							</dt>
+							<dd class="font-sans text-sm text-muted-foreground leading-relaxed">{item.note[lang]}</dd>
+						</div>
+					))}
+				</dl>
+			</section>
+		))}
+	</div>
+</Layout>

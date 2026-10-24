@@ -1,0 +1,35 @@
+---
+export const prerender = true;
+
+import Layout from '../../../layouts/Layout.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts, langPaths, postCount, useTranslations, type Lang } from '../../../i18n';
+
+export function getStaticPaths() {
+	return langPaths();
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+
+const years = Map.groupBy(posts, post => post.data.date.getFullYear());
+---
+
+<Layout lang={lang} title={t('blog.title')} description={t('blog.description')}>
+	<div class="max-w-3xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-16">
+		<div class="flex items-baseline justify-between">
+			<p class="prompt label">ls -l ./blog</p>
+			<span class="label">{postCount(lang, posts.length)}</span>
+		</div>
+		<h1 class="mt-5 text-3xl sm:text-4xl font-medium tracking-tight">blog<span class="caret" aria-hidden="true"></span></h1>
+		<p class="mt-4 font-sans text-lg text-muted-foreground leading-relaxed max-w-xl">{t('blog.description')}</p>
+
+		{[...years].map(([year, yearPosts]) => (
+			<section class="mt-14">
+				<h2 class="label text-signal border-b border-border pb-3">{year}</h2>
+				<PostList posts={yearPosts} lang={lang} />
+			</section>
+		))}
+	</div>
+</Layout>

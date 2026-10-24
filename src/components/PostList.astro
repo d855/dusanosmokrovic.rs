@@ -1,0 +1,31 @@
+---
+import { localizePath, type getPosts, type Lang } from '../i18n';
+
+interface Props {
+	posts: Awaited<ReturnType<typeof getPosts>>;
+	lang: Lang;
+}
+
+const { posts, lang } = Astro.props;
+---
+
+<ul>
+	{posts.map(post => (
+		<li>
+			<a href={localizePath(`/blog/${post.slug}`, lang)} class="group grid grid-cols-1 sm:grid-cols-[6.5rem_1fr_auto] gap-x-6 gap-y-1 py-5 border-b border-border last:border-b-0">
+				<time class="label tabular-nums pt-0.5" datetime={post.data.date.toISOString()}>
+					{post.data.date.toISOString().slice(0, 10)}
+				</time>
+				<div>
+					<h3 class="text-[15px] font-medium group-hover:text-signal transition-colors">
+						{post.data.title}
+					</h3>
+					<p class="font-sans text-sm text-muted-foreground leading-relaxed mt-1.5">{post.data.description}</p>
+				</div>
+				<span class="hidden sm:block label pt-0.5 tabular-nums">
+					{post.readingMinutes}m<span class="inline-block w-3 ml-1 text-signal opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition">→</span>
+				</span>
+			</a>
+		</li>
+	))}
+</ul>

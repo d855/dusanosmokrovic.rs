@@ -1,7 +1,9 @@
 ---
 import Layout from './Layout.astro';
+import { localizePath, useTranslations, type Lang } from '../i18n';
 
 interface Props {
+	lang: Lang;
 	title: string;
 	description: string;
 	date: Date;
@@ -9,51 +11,29 @@ interface Props {
 	readingMinutes: number;
 }
 
-const { title, description, date, tags, readingMinutes } = Astro.props;
-
-const formattedDate = date.toLocaleDateString('en-US', {
-	year: 'numeric',
-	month: 'long',
-	day: 'numeric',
-});
+const { lang, title, description, date, tags, readingMinutes } = Astro.props;
+const t = useTranslations(lang);
 ---
 
-<Layout title={`${title} — Dušan Osmokrović`} description={description}>
-	<article class="px-6 sm:px-10 py-20 sm:py-32">
-		<div class="max-w-2xl mx-auto">
-			<a
-				href="/#writing"
-				class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-16 group"
-			>
-				<span class="text-clay transition-transform group-hover:-translate-x-1">←</span>
-				<span class="link-grow">Back to writing</span>
-			</a>
+<Layout lang={lang} title={`${title} — Dušan Osmokrović`} description={description}>
+	<article class="max-w-3xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-20">
+		<a href={localizePath('/blog', lang)} class="label hover:text-signal transition-colors">
+			<span class="text-signal">$</span> {t('post.back')}
+		</a>
 
-			<header class="mb-16 animate-fade-up">
-				<div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-8">
-					<time class="eyebrow" datetime={date.toISOString()}>{formattedDate}</time>
-					<span class="text-border">·</span>
-					<span class="eyebrow">{readingMinutes} min read</span>
-					{tags && tags.length > 0 && (
-						<>
-							<span class="text-border">·</span>
-							<div class="flex gap-2">
-								{tags.map(tag => (
-									<span class="font-mono text-[10px] uppercase tracking-wider text-clay border border-clay/30 rounded-full px-2 py-0.5">{tag}</span>
-								))}
-							</div>
-						</>
-					)}
-				</div>
-				<h1 class="font-display text-5xl sm:text-7xl leading-[1.02] tracking-[-0.025em]">{title}</h1>
-				<p class="text-lg text-foreground/70 mt-6 leading-relaxed">{description}</p>
-			</header>
-
-			<div class="hairline mb-16"></div>
-
-			<div class="prose">
-				<slot />
+		<header class="mt-14 mb-12 animate-fade-up">
+			<div class="label flex flex-wrap gap-x-3 gap-y-1">
+				<time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time>
+				<span>·</span>
+				<span>{readingMinutes} {t('post.minRead')}</span>
+				{tags?.map(tag => <span class="text-signal">#{tag}</span>)}
 			</div>
+			<h1 class="mt-5 text-3xl sm:text-4xl font-medium tracking-tight leading-tight">{title}</h1>
+			<p class="mt-4 font-sans text-lg text-muted-foreground leading-relaxed">{description}</p>
+		</header>
+
+		<div class="prose border-t border-border pt-12">
+			<slot />
 		</div>
 	</article>
 </Layout>
@@ -61,57 +41,53 @@ const formattedDate = date.toLocaleDateString('en-US', {
 <style>
 	@reference "../styles/global.css";
 	.prose {
-		@apply text-[17px] leading-[1.75] text-foreground/85;
+		@apply font-sans text-[17px] leading-[1.75] text-foreground/85 max-w-[68ch];
 	}
 	.prose :global(h2) {
-		@apply font-display text-3xl sm:text-4xl tracking-tight mt-16 mb-5 text-foreground;
+		@apply font-mono text-xl font-medium tracking-tight mt-14 mb-4 text-foreground;
+	}
+	.prose :global(h2)::before {
+		content: '## ';
+		@apply text-signal;
 	}
 	.prose :global(h3) {
-		@apply font-display text-2xl sm:text-3xl tracking-tight mt-12 mb-4 text-foreground;
+		@apply font-mono text-lg font-medium mt-10 mb-3 text-foreground;
+	}
+	.prose :global(h3)::before {
+		content: '### ';
+		@apply text-signal;
 	}
 	.prose :global(p) {
 		@apply mb-6;
 	}
 	.prose :global(a) {
-		@apply text-clay;
-		background-image: linear-gradient(currentColor, currentColor);
-		background-size: 100% 1px;
-		background-repeat: no-repeat;
-		background-position: 0 100%;
-		transition: background-size 0.5s cubic-bezier(0.65, 0, 0.35, 1);
-	}
-	.prose :global(a:hover) {
-		background-size: 0% 1px;
-		background-position: 100% 100%;
+		@apply text-signal underline underline-offset-4 decoration-1;
 	}
 	.prose :global(strong) {
-		@apply font-medium text-foreground;
-	}
-	.prose :global(em) {
-		font-style: italic;
+		@apply font-semibold text-foreground;
 	}
 	.prose :global(code) {
-		@apply font-mono text-[13px] bg-muted px-1.5 py-0.5 rounded text-foreground;
+		@apply font-mono text-[0.85em] bg-muted px-1.5 py-0.5 rounded text-foreground;
 	}
 	.prose :global(pre) {
-		@apply bg-card border border-border p-6 overflow-x-auto mb-6 mt-4 rounded-lg;
+		@apply bg-card border border-border p-5 overflow-x-auto mb-6 mt-4 rounded-md;
 	}
 	.prose :global(pre code) {
-		@apply bg-transparent border-0 p-0 text-[13px];
+		@apply bg-transparent p-0 text-[13px];
 	}
 	.prose :global(ul) {
-		@apply mb-6 pl-6 list-disc space-y-2 marker:text-clay;
+		@apply mb-6 pl-6 list-disc space-y-2 marker:text-signal;
 	}
 	.prose :global(ol) {
-		@apply mb-6 pl-6 list-decimal space-y-2 marker:text-clay marker:font-mono;
+		@apply mb-6 pl-6 list-decimal space-y-2 marker:text-signal marker:font-mono;
 	}
 	.prose :global(blockquote) {
-		@apply border-l-2 border-clay pl-6 italic text-foreground/70 my-8 font-display text-xl leading-relaxed;
+		@apply border-l-2 border-signal pl-5 text-muted-foreground my-8;
 	}
 	.prose :global(hr) {
 		@apply border-0 border-t border-border my-12;
 	}
 	.prose :global(img) {
-		@apply rounded-lg my-8;
+		@apply rounded-md my-8;
 	}
 </style>

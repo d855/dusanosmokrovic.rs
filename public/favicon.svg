@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#C96442"/>
-  <text x="32" y="49" text-anchor="middle"
-        font-family="'Instrument Serif', 'Iowan Old Style', Georgia, serif"
-        font-size="52" font-style="italic" fill="#F4EFE6">d</text>
+  <rect width="64" height="64" rx="10" fill="#0A0A0B"/>
+  <text x="11" y="43" font-family="ui-monospace, 'SF Mono', Menlo, monospace"
+        font-size="30" font-weight="600" fill="#00D2BE">&gt;</text>
+  <rect x="34" y="20" width="14" height="24" fill="#EDEDEF"/>
 </svg>

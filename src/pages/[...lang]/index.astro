@@ -1,0 +1,93 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, langPaths, localizePath, useTranslations, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+	return langPaths();
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+
+const facts = [
+	{ key: t('fact.role'), value: t('fact.roleValue') },
+	{ key: t('fact.based'), value: t('fact.basedValue') },
+	{ key: t('fact.stack'), value: 'laravel · postgres · react · llms' },
+];
+
+const links = [
+	{ label: 'github', href: 'https://github.com/d855' },
+	{ label: 'linkedin', href: 'https://linkedin.com/in/dusanosmokrovic' },
+	{ label: 'rss', href: localizePath('/rss.xml', lang) },
+];
+---
+
+<Layout lang={lang}>
+	<div class="max-w-3xl mx-auto px-5 sm:px-8">
+		<section class="pt-20 sm:pt-32 pb-20 sm:pb-28">
+			<p class="prompt label animate-fade-up">whoami</p>
+			<h1 class="mt-5 text-3xl sm:text-5xl font-medium tracking-tight animate-fade-up" style="animation-delay: 0.08s">
+				Dušan Osmokrović<span class="caret" aria-hidden="true"></span>
+			</h1>
+			<p class="mt-6 font-sans text-lg sm:text-xl leading-relaxed text-foreground/75 max-w-xl animate-fade-up" style="animation-delay: 0.16s">
+				{t('hero.before')}<span class="text-foreground">{t('hero.highlight')}</span>{t('hero.after')}
+			</p>
+
+			<dl class="mt-12 grid grid-cols-[5.5rem_1fr] gap-y-2 text-sm animate-fade-up" style="animation-delay: 0.24s">
+				{facts.map(fact => (
+					<>
+						<dt class="text-muted-foreground">{fact.key}</dt>
+						<dd>{fact.value}</dd>
+					</>
+				))}
+				<dt class="text-muted-foreground">{t('fact.local')}</dt>
+				<dd id="local-time">--:--</dd>
+			</dl>
+		</section>
+
+		<section id="writing" class="py-16 sm:py-20 border-t border-border">
+			<div class="flex items-baseline justify-between mb-8">
+				<h2 class="prompt label">ls -t ./blog | head -5</h2>
+				<a href={localizePath('/blog', lang)} class="label hover:text-signal transition-colors">{t('blog.all')} →</a>
+			</div>
+
+			<PostList posts={posts.slice(0, 5)} lang={lang} />
+		</section>
+
+		<section id="contact" class="py-16 sm:py-20 border-t border-border">
+			<h2 class="prompt label mb-8">{t('nav.contact')}</h2>
+			<p class="font-sans text-lg text-foreground/75 max-w-lg">
+				{t('contact.lead')}
+			</p>
+			<a href="mailto:dosmokrovic@yahoo.com" class="link inline-block mt-5 text-xl sm:text-2xl font-medium break-all">
+				dosmokrovic@yahoo.com
+			</a>
+			<ul class="mt-8 flex gap-6 text-sm">
+				{links.map(link => (
+					<li>
+						<a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="text-muted-foreground hover:text-signal transition-colors">
+							{link.label} <span aria-hidden="true">↗</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</section>
+	</div>
+</Layout>
+
+<script is:inline>
+	(function localTime() {
+		var el = document.getElementById('local-time');
+		if (!el) return;
+		function tick() {
+			var t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Belgrade', hour: '2-digit', minute: '2-digit' });
+			el.textContent = t + ' CET';
+		}
+		tick();
+		setInterval(tick, 30000);
+	})();
+</script>
