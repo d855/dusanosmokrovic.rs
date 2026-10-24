@@ -11,11 +11,11 @@ In practice it meant the product changed behavior and nobody knew why. Someone e
 
 We moved the prompts into the repo and the problems mostly went away. Here's how I handle them now.
 
-**Prompts live in files.** One file per prompt, next to the code that uses it. I use Blade templates for them, since Laravel already knows how to render those and it gives me variables, conditionals and includes for free. A prompt is a view that renders text for a model instead of HTML for a browser.
+**Prompts live in files.** One file per prompt, next to the code that uses it. I use [Blade templates](https://laravel.com/docs/blade) for them, since Laravel already knows how to render those and it gives me variables, conditionals and includes for free. A prompt is a view that renders text for a model instead of HTML for a browser.
 
 **Prompts get reviewed.** A change to a prompt is a change to the product, so it goes through a pull request like any other change. Reviewers see the diff. "Removed the line about being concise" is a lot easier to catch in a diff than in a database.
 
-**Prompts get tested.** Not unit tests in the usual sense, since the output isn't deterministic. But a prompt change runs against a small set of eval cases before it merges. If the summaries suddenly get twice as long or start missing the key fact, I find out in CI instead of from a user.
+**Prompts get tested.** Not unit tests in the usual sense, since the output isn't deterministic. But a prompt change runs against a small set of [eval cases](/blog/evals-are-just-tests) before it merges. If the summaries suddenly get twice as long or start missing the key fact, I find out in CI instead of from a user.
 
 **Version the model too.** A prompt tuned for one model can behave differently on another. I pin the exact model version in config, next to the prompts, and treat a model upgrade like a dependency upgrade. Run the evals, read the diffs, then ship.
 

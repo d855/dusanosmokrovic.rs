@@ -17,7 +17,7 @@ I to je sve. Teški delovi nisu u petlji, nego oko nje.
 
 **Kad stati.** Maksimalan broj iteracija mora da postoji, tu nema pregovora. Gledao sam agente kako zovu `search`, pa opet `search`, pa opet `search`, jer rezultat nije bio ono što su hteli, a ništa im nije reklo da odustanu. Stavi limit na 10 ili 15 krugova i zapiši u log kad ga dostigneš.
 
-**Dizajn alata je dizajn prompta.** Ime i opis alata znače više od sistemskog prompta. `search_docs(query: string)` je okej. `search(q)` nije. Model bira alat tako što čita njegov opis, isto kao što bi i ti.
+**Dizajn alata je dizajn prompta.** Ime i opis [alata](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) znače više od sistemskog prompta. `search_docs(query: string)` je okej. `search(q)` nije. Model bira alat tako što čita njegov opis, isto kao što bi i ti.
 
 **Greška je informacija.** Kad alat pukne, vrati modelu poruku o grešci tačno onakvu kakva jeste. Ne hvataj je da bi se pravio da je sve prošlo. Model će pročitati „permission denied“ i probati nešto drugo. Ako grešku sakriješ, vrtećeš se u krug.
 

@@ -17,7 +17,7 @@ That's the whole thing. The hard parts aren't in the loop, they're around it.
 
 **Stop conditions.** A max iteration count is non-negotiable. I've watched agents call `search` then `search` then `search` because the tool result wasn't what they wanted and nothing told them to give up. Cap it at 10 or 15 turns. Log when you hit the cap.
 
-**Tool design is prompt design.** The name and description of a tool matter more than the system prompt. `search_docs(query: string)` is fine. `search(q)` is not. The model picks tools by reading their docs, the same way you would.
+**Tool design is prompt design.** The name and description of [a tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) matter more than the system prompt. `search_docs(query: string)` is fine. `search(q)` is not. The model picks tools by reading their docs, the same way you would.
 
 **Errors are signal.** When a tool fails, return the error message verbatim to the model. Don't catch and pretend it worked. The model will read "permission denied" and try a different approach. Hide it and you'll loop.
 

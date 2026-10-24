@@ -11,13 +11,13 @@ Each box is another thing to deploy, monitor, back up, upgrade, and keep in sync
 
 For most projects I work on, one box would do. It's Postgres.
 
-**Full-text search.** Postgres has had real full-text search for ages. `tsvector`, `tsquery`, ranking, stemming, GIN indexes. For a product catalog, a docs site, a help center, it's plenty. Add `pg_trgm` and you get fuzzy matching for typos too. I've replaced Elasticsearch with a generated column and an index more than once, and nobody noticed except the person paying the hosting bill.
+**Full-text search.** Postgres has had real [full-text search](https://www.postgresql.org/docs/current/textsearch.html) for ages. `tsvector`, `tsquery`, ranking, stemming, GIN indexes. For a product catalog, a docs site, a help center, it's plenty. Add [`pg_trgm`](https://www.postgresql.org/docs/current/pgtrgm.html) and you get fuzzy matching for typos too. I've replaced Elasticsearch with a generated column and an index more than once, and nobody noticed except the person paying the hosting bill.
 
-**Queues.** Laravel's database queue driver works fine for a lot of apps. Postgres has `SELECT ... FOR UPDATE SKIP LOCKED`, which is exactly what you need for workers grabbing jobs without stepping on each other. If you're processing a few thousand jobs an hour, you don't need Redis for that. You need a table.
+**Queues.** Laravel's [database queue driver](https://laravel.com/docs/queues) works fine for a lot of apps. Postgres has [`SELECT ... FOR UPDATE SKIP LOCKED`](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE), which is exactly what you need for workers grabbing jobs without stepping on each other. If you're processing a few thousand jobs an hour, you don't need Redis for that. You need a table. I wrote more about [keeping Laravel queues sane in production](/blog/laravel-queues-the-hard-way).
 
-**Vectors.** `pgvector` puts embeddings in the same database as the data they describe. That sounds like a small thing until you need to filter by `tenant_id` and `published = true` and similarity in the same query. With a separate vector database you end up syncing metadata back and forth and praying the two stay consistent. With pgvector it's a `WHERE` clause.
+**Vectors.** [`pgvector`](https://github.com/pgvector/pgvector) puts embeddings in the same database as the data they describe. That sounds like a small thing until you need to filter by `tenant_id` and `published = true` and similarity in the same query. With a separate vector database you end up syncing metadata back and forth and praying the two stay consistent. With pgvector it's a `WHERE` clause.
 
-**JSON.** `jsonb` with GIN indexes covers most of the cases where people reach for a document store. Flexible attributes, settings, event payloads. Query them, index them, join them with real tables.
+**JSON.** [`jsonb` with GIN indexes](https://www.postgresql.org/docs/current/datatype-json.html#JSON-INDEXING) covers most of the cases where people reach for a document store. Flexible attributes, settings, event payloads. Query them, index them, join them with real tables.
 
 **Cache.** This one's more of a stretch, and Redis really is better at it. But an unlogged table works surprisingly well for a lot of caching needs, and Laravel's database cache driver is there if you want it. If your cache is "store the result of this slow query for ten minutes," you probably don't need a second system for it.
 

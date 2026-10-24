@@ -13,11 +13,11 @@ Every item here earned its place the hard way. It's not exhaustive and it's not 
 
 **2. What does the empty state look like?** New user, no data, empty list. It's the first thing every new user sees and the last thing I ever check.
 
-**3. Can it run twice?** Migrations, jobs, webhooks, commands. If any of them runs twice, does anything break or get duplicated? If yes, fix that before shipping, not after.
+**3. Can it run twice?** Migrations, [jobs](/blog/laravel-queues-the-hard-way), webhooks, commands. If any of them runs twice, does anything break or get duplicated? If yes, fix that before shipping, not after.
 
 **4. Is the migration safe on real data?** Adding a non-nullable column to a table with two million rows behaves very differently from doing it on my local database with twelve. Big table, careful migration. And always know how to roll it back.
 
-**5. Are the queries sane?** I open the query log or Debugbar and look at the page with realistic data. N+1 queries hide perfectly in development and show up the moment there's more than five rows.
+**5. Are the queries sane?** I open the query log or [Debugbar](https://github.com/barryvdh/laravel-debugbar) and look at the page with realistic data. N+1 queries hide perfectly in development and show up the moment there's more than five rows.
 
 **6. What happens when the external API is down?** Payment provider, email service, the AI model. One of them will be slow or down at some point. Does the user see a useful message, or a spinner forever?
 

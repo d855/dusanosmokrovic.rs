@@ -23,7 +23,7 @@ Evo šta mi je promenilo pristup.
 
 **Sredinu koristim ponovo.** Imam starter koji kopiram za svaki nov Laravel projekat. Login je gotov, deploy je gotov, layout je gotov, stranice za greške su gotove. Nije framework, nego prošli projekat iz kog sam obrisao biznis logiku. Dosadni delovi su dosadni jer su svaki put isti, pa ih uradi jednom.
 
-**Sredinu prepustim modelu.** Ovo je deo koji je nov za 2026. Dosadna sredina je baš ono u čemu je AI dobar. CRUD ekrani, validacija formi, stranica sa podešavanjima koja prati model, mejl dobrodošlice. To je kod koji je napisan milion puta. Ono što su nekad bila tri vikenda sad je jedno popodne opisivanja i pregledanja. I dalje čitam svaku liniju, ali čitanje je brže od pisanja.
+**Sredinu prepustim modelu.** Ovo je deo koji je [nov za 2026](/sr/blog/my-workflow-in-2026). Dosadna sredina je baš ono u čemu je AI dobar. CRUD ekrani, validacija formi, stranica sa podešavanjima koja prati model, mejl dobrodošlice. To je kod koji je napisan milion puta. Ono što su nekad bila tri vikenda sad je jedno popodne opisivanja i pregledanja. I dalje [čitam svaku liniju](/sr/blog/reviewing-code-you-didnt-write), ali čitanje je brže od pisanja.
 
 **Puštam ružno.** Prvoj verziji koju ljudi vide ne treba landing stranica. Treba da radi tu jednu stvar. Još nisam video da je neko odbio da koristi alat jer fali futer.
 

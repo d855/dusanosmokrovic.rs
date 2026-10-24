@@ -21,7 +21,7 @@ Trebalo mi je vremena da to naučim. Evo šta meni radi.
 
 **„Ne sad“ je validan odgovor.** Mnogo dobrih ideja su dobre ideje za kasnije. Zapiši ih, stavi ih negde gde se vide i vrati im se kad bude imalo smisla. Ljudi uglavnom žele da znaju da su saslušani, ne da se to desi sutra.
 
-**Reci ne i sebi.** Najteže „ne“ je ono koje kažem sopstvenim idejama. Pametna apstrakcija, dodatna opcija u konfiguraciji „za svaki slučaj“, refaktor u kom bih uživao, a niko ga ne treba. Uz AI alate je iskušenje još veće, jer je sad sve jeftino napraviti. Ali jeftino za pravljenje nije isto što i jeftino za održavanje. Svaku liniju koda će neko morati da čita, održava i na kraju obriše.
+**Reci ne i sebi.** Najteže „ne“ je ono koje kažem sopstvenim idejama. Pametna apstrakcija, dodatna opcija u konfiguraciji „za svaki slučaj“, refaktor u kom bih uživao, a niko ga ne treba. Uz AI alate je iskušenje još veće, jer je sad [sve jeftino napraviti](/sr/blog/the-boring-middle). Ali jeftino za pravljenje nije isto što i jeftino za održavanje. Svaku liniju koda će neko morati da čita, održava i na kraju obriše.
 
 **Budi fin.** „Ne“ uz objašnjenje i alternativu gradi poverenje. „Ne“ uz uzdah ga ruši. Cilj nije da pobediš u raspravi, nego da na kraju imaš bolji proizvod i tim koji i dalje hoće da priča sa tobom.
 

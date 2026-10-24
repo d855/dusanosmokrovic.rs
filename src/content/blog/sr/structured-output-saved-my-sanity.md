@@ -13,11 +13,11 @@ Nekad je JSON bio upakovan u markdown blok koda. Nekad je pre njega stajala ljub
 
 Onda sam prešao na structured output i veći deo tog koda je nestao.
 
-**Traži šemu, ne JSON.** Svaki ozbiljan API za modele sad ti dozvoljava da pošalješ JSON šemu, direktno ili kao definiciju alata koji model mora da pozove. Odgovor modela je ograničen da odgovara šemi. Nema uvoda, nema code fence-ova, nema obaveznih polja koja fale. Odgovor su samo podaci.
+**Traži šemu, ne JSON.** Svaki ozbiljan API za modele sad ti dozvoljava da pošalješ [JSON šemu](https://json-schema.org/), direktno ili kao [definiciju alata](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) koji model mora da pozove. Odgovor modela je ograničen da odgovara šemi. Nema uvoda, nema code fence-ova, nema obaveznih polja koja fale. Odgovor su samo podaci.
 
 Šema odradi i dobar deo posla koji je radio prompt. Polje `total_amount` tipa `number`, sa opisom „Ukupan iznos sa PDV-om, kao decimalni broj, bez oznake valute“, jasnije je od pasusa instrukcija.
 
-**I dalje validiraj.** Structured output garantuje oblik, ne istinu. JSON će se parsirati, tipovi će biti tačni, a iznos i dalje može biti pogrešan. Svaki odgovor propuštam kroz Laravel validator, isto kao form request. Datumi moraju biti pravi datumi. Stavke moraju da se saberu u međuzbir, do na jedan cent. Ako validacija padne, pokušam još jednom i ubacim poruku o grešci, a onda odustanem i označim da čovek treba da pogleda.
+**I dalje validiraj.** Structured output garantuje oblik, ne istinu. JSON će se parsirati, tipovi će biti tačni, a iznos i dalje može biti pogrešan. Svaki odgovor propuštam kroz [Laravel validator](https://laravel.com/docs/validation), isto kao form request. Datumi moraju biti pravi datumi. Stavke moraju da se saberu u međuzbir, do na jedan cent. Ako validacija padne, pokušam još jednom i ubacim poruku o grešci (ista ideja kao kad [agentu vraćaš greške alata](/sr/blog/the-agent-pattern-nobody-writes-down)), a onda odustanem i označim da čovek treba da pogleda.
 
 Taj drugi pokušaj sa porukom o grešci je iznenađujuće efikasan. „Stavke daju 1180.00, a ukupno je 1234.56“ je obično sve što modelu treba da pogleda ponovo.
 

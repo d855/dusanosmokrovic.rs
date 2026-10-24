@@ -5,7 +5,7 @@ date: 2026-07-15
 tags: ["ai", "code-review", "workflow"]
 ---
 
-Most of the code in my projects now starts as a model's draft. Which means most of my day is spent reviewing code I didn't write, from an author who never gets tired, never pushes back, and is sometimes confidently wrong.
+Most of the code in my projects now [starts as a model's draft](/blog/my-workflow-in-2026). Which means most of my day is spent reviewing code I didn't write, from an author who never gets tired, never pushes back, and is sometimes confidently wrong.
 
 That's a different skill from reviewing a colleague's PR. A colleague has context, makes consistent mistakes, and will tell you when they weren't sure. A model gives you the same polished confidence whether the code is perfect or quietly broken.
 

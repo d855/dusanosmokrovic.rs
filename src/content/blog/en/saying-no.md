@@ -21,7 +21,7 @@ It took me a while to learn how. Here's what works for me.
 
 **"Not now" is a valid answer.** Lots of good ideas are good ideas for later. Write them down, put them somewhere visible, and come back when the timing makes sense. People mostly want to know they were heard, not that it happens tomorrow.
 
-**Say no to yourself too.** The hardest no is to my own ideas. The clever abstraction, the extra config option "just in case," the refactor I'd enjoy but nobody needs. With AI tools, the temptation is even stronger, because everything is cheap to build now. But cheap to build isn't cheap to own. Every line of code is something someone will have to read, maintain and eventually delete.
+**Say no to yourself too.** The hardest no is to my own ideas. The clever abstraction, the extra config option "just in case," the refactor I'd enjoy but nobody needs. With AI tools, the temptation is even stronger, because [everything is cheap to build now](/blog/the-boring-middle). But cheap to build isn't cheap to own. Every line of code is something someone will have to read, maintain and eventually delete.
 
 **Be kind about it.** A "no" with an explanation and an alternative builds trust. A "no" with a sigh destroys it. The goal isn't to win the argument, it's to end up with a better product and a team that still wants to talk to you.
 

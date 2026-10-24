@@ -11,11 +11,11 @@ U praksi je to značilo da proizvod menja ponašanje, a niko ne zna zašto. Neko
 
 Prebacili smo promptove u repo i problemi su uglavnom nestali. Evo kako ih sad držim.
 
-**Promptovi žive u fajlovima.** Jedan fajl po promptu, pored koda koji ga koristi. Pišem ih kao Blade šablone, jer Laravel već zna da ih renderuje, a dobijem promenljive, uslove i includeove besplatno. Prompt je view koji renderuje tekst za model umesto HTML-a za browser.
+**Promptovi žive u fajlovima.** Jedan fajl po promptu, pored koda koji ga koristi. Pišem ih kao [Blade šablone](https://laravel.com/docs/blade), jer Laravel već zna da ih renderuje, a dobijem promenljive, uslove i includeove besplatno. Prompt je view koji renderuje tekst za model umesto HTML-a za browser.
 
 **Promptovi idu na review.** Izmena prompta je izmena proizvoda, pa ide kroz pull request kao i svaka druga. Reviewer vidi diff. „Obrisana rečenica o tome da bude koncizan“ je mnogo lakše uočiti u diffu nego u bazi.
 
-**Promptovi se testiraju.** Ne unit testovima u klasičnom smislu, jer izlaz nije determinističan. Ali svaka izmena prompta prođe kroz mali skup eval primera pre merge-a. Ako rezimei odjednom postanu duplo duži ili počnu da preskaču ključnu činjenicu, saznam to u CI-ju, a ne od korisnika.
+**Promptovi se testiraju.** Ne unit testovima u klasičnom smislu, jer izlaz nije determinističan. Ali svaka izmena prompta prođe kroz mali skup [eval primera](/sr/blog/evals-are-just-tests) pre merge-a. Ako rezimei odjednom postanu duplo duži ili počnu da preskaču ključnu činjenicu, saznam to u CI-ju, a ne od korisnika.
 
 **Verzioniraj i model.** Prompt podešen za jedan model može da se ponaša drugačije na drugom. Tačnu verziju modela zakucam u konfiguraciji, pored promptova, i apdejt modela tretiram kao apdejt zavisnosti. Pokrenem evale, pročitam razlike, pa tek onda puštam.
 

@@ -13,11 +13,11 @@ Svaka stavka ovde je zaslužila svoje mesto na teži način. Lista nije potpuna 
 
 **2. Kako izgleda prazno stanje?** Nov korisnik, nema podataka, prazna lista. To je prvo što vidi svaki nov korisnik i poslednje što ja proverim.
 
-**3. Može li da se pokrene dvaput?** Migracije, jobovi, webhookovi, komande. Ako se nešto od toga pokrene dvaput, da li se nešto pokvari ili duplira? Ako da, popravi pre puštanja, ne posle.
+**3. Može li da se pokrene dvaput?** Migracije, [jobovi](/sr/blog/laravel-queues-the-hard-way), webhookovi, komande. Ako se nešto od toga pokrene dvaput, da li se nešto pokvari ili duplira? Ako da, popravi pre puštanja, ne posle.
 
 **4. Da li je migracija bezbedna na pravim podacima?** Dodavanje kolone koja nije nullable u tabelu sa dva miliona redova ponaša se potpuno drugačije nego na mojoj lokalnoj bazi sa dvanaest. Velika tabela, pažljiva migracija. I uvek znaj kako da je vratiš.
 
-**5. Da li su upiti normalni?** Otvorim log upita ili Debugbar i pogledam stranicu sa realnim podacima. N+1 upiti se savršeno kriju u developmentu i iskoče čim ima više od pet redova.
+**5. Da li su upiti normalni?** Otvorim log upita ili [Debugbar](https://github.com/barryvdh/laravel-debugbar) i pogledam stranicu sa realnim podacima. N+1 upiti se savršeno kriju u developmentu i iskoče čim ima više od pet redova.
 
 **6. Šta se desi kad spoljni API ne radi?** Payment provajder, servis za mejlove, AI model. Nešto od toga će u nekom trenutku biti sporo ili pasti. Da li korisnik vidi korisnu poruku ili spinner zauvek?
 

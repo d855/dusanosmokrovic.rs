@@ -5,7 +5,7 @@ date: 2026-07-15
 tags: ["ai", "code-review", "workflow"]
 ---
 
-Većina koda u mojim projektima sad počinje kao nacrt koji je napisao model. To znači da većinu dana provodim čitajući kod koji nisam napisao, od autora koji se nikad ne umara, nikad se ne buni i ponekad je samouvereno u krivu.
+Većina koda u mojim projektima sad [počinje kao nacrt koji je napisao model](/sr/blog/my-workflow-in-2026). To znači da većinu dana provodim čitajući kod koji nisam napisao, od autora koji se nikad ne umara, nikad se ne buni i ponekad je samouvereno u krivu.
 
 To je drugačija veština od review-a kolegijalnog PR-a. Kolega ima kontekst, greši na predvidljive načine i reći će ti kad nije bio siguran. Model ti daje isto uglađeno samopouzdanje bilo da je kod savršen ili tiho pokvaren.
 

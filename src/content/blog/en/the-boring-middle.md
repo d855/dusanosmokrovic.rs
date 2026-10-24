@@ -23,7 +23,7 @@ Here's what changed how I deal with it.
 
 **I reuse the middle.** I have a starter I copy for every new Laravel project. Auth is done, deploy is done, the layout is done, error pages are done. It's not a framework, it's just the last project with the business logic deleted. The boring parts are boring because they're the same every time, so do them once.
 
-**I let the model do the middle.** This is the 2026 part. The boring middle is exactly what AI is good at. CRUD screens, form validation, a settings page that mirrors a model, the welcome email. It's well-trodden code with a million examples. What used to be three weekends is an afternoon of describing and reviewing. I still read every line, but reading is faster than writing.
+**I let the model do the middle.** This is the [2026 part](/blog/my-workflow-in-2026). The boring middle is exactly what AI is good at. CRUD screens, form validation, a settings page that mirrors a model, the welcome email. It's well-trodden code with a million examples. What used to be three weekends is an afternoon of describing and reviewing. I still [read every line](/blog/reviewing-code-you-didnt-write), but reading is faster than writing.
 
 **I ship ugly.** The first version people see doesn't need a landing page. It needs to do the one thing. I've never had someone refuse to use a tool because the footer was missing.
 
