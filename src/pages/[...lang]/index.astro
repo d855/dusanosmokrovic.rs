@@ -3,6 +3,7 @@ export const prerender = true;
 
 import Layout from '../../layouts/Layout.astro';
 import PostList from '../../components/PostList.astro';
+import { homeSchema } from '../../lib/schema';
 import { getPosts, langPaths, localizePath, useTranslations, type Lang } from '../../i18n';
 
 export function getStaticPaths() {
@@ -26,7 +27,7 @@ const links = [
 ];
 ---
 
-<Layout lang={lang}>
+<Layout lang={lang} schema={homeSchema(lang, t('meta.description'))}>
 	<div class="max-w-3xl mx-auto px-5 sm:px-8">
 		<section class="pt-20 sm:pt-32 pb-20 sm:pb-28">
 			<p class="prompt label animate-fade-up">whoami</p>

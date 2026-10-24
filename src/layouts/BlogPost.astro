@@ -1,9 +1,11 @@
 ---
 import Layout from './Layout.astro';
 import { localizePath, useTranslations, type Lang } from '../i18n';
+import { postSchema } from '../lib/schema';
 
 interface Props {
 	lang: Lang;
+	slug: string;
 	title: string;
 	description: string;
 	date: Date;
@@ -11,11 +13,28 @@ interface Props {
 	readingMinutes: number;
 }
 
-const { lang, title, description, date, tags, readingMinutes } = Astro.props;
+const { lang, slug, title, description, date, tags, readingMinutes } = Astro.props;
 const t = useTranslations(lang);
+const image = localizePath(`/og/${slug}.png`, lang);
+const schema = postSchema({
+	lang,
+	title,
+	description,
+	date,
+	tags,
+	url: new URL(localizePath(`/blog/${slug}/`, lang), Astro.site).href,
+	image: new URL(image, Astro.site).href,
+});
 ---
 
-<Layout lang={lang} title={`${title} — Dušan Osmokrović`} description={description}>
+<Layout
+	lang={lang}
+	title={`${title} — Dušan Osmokrović`}
+	description={description}
+	image={image}
+	article={{ published: date, tags }}
+	schema={schema}
+>
 	<article class="max-w-3xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-20">
 		<a href={localizePath('/blog', lang)} class="label hover:text-signal transition-colors">
 			<span class="text-signal">$</span> {t('post.back')}

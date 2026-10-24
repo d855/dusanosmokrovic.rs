@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dusanosmokrovic.rs/sitemap-index.xml
