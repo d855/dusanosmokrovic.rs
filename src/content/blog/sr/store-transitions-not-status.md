@@ -1,7 +1,7 @@
 ---
 title: "Čuvaj prelaze, ne samo status"
 description: "Status kolona ti kaže gde je zapis. Tabela prelaza ti kaže kako je stigao tamo, ko ga je pomerio i koliko je stajao. U B2B aplikacijama klijenti pitaju baš za ovo drugo."
-date: 2026-12-15
+date: 2026-12-14
 tags: ["laravel", "postgres", "architecture"]
 ---
 

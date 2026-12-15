@@ -1,7 +1,7 @@
 ---
 title: "Store Transitions, Not Just Status"
 description: "A status column tells you where a record is. A transitions table tells you how it got there, who moved it, and how long it sat. In B2B apps, that second part is the one clients ask about."
-date: 2026-12-15
+date: 2026-12-14
 tags: ["laravel", "postgres", "architecture"]
 ---
 
